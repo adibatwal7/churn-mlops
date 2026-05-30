@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChurnGuard — MLOps Dashboard</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e4e8f0;
+      --border-strong: #d3d9e6;
+      --ink: #0f1b35;
+      --ink-2: #5b6678;
+      --ink-3: #8a93a6;
+      --brand: #4338ca;
+      --brand-soft: #eef0fd;
+      --green: #0f9d76;
+      --green-soft: #e6f6f0;
+      --amber: #c2700b;
+      --amber-soft: #fbf1e0;
+      --red: #d92d4e;
+      --red-soft: #fce8ec;
+      --blue: #1f6fde;
+      --blue-soft: #e8f1fc;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --shadow-sm: 0 1px 2px rgba(15, 27, 53, 0.04), 0 1px 3px rgba(15, 27, 53, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 27, 53, 0.06), 0 2px 4px rgba(15, 27, 53, 0.04);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      min-height: 100vh;
+      padding: 32px 36px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--brand);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-logo svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.4px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-3);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .spacer {
+      flex: 1;
+    }
+
+    .conn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-weight: 500;
+    }
+
+    .conn.live {
+      color: var(--green);
+      border-color: #b6e3d3;
+      background: var(--green-soft);
+    }
+
+    .conn.down {
+      color: var(--red);
+      border-color: #f3c2cc;
+      background: var(--red-soft);
+    }
+
+    .conn-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .conn.live .conn-dot {
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.35
+      }
+    }
+
+    .refresh-btn {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s;
+    }
+
+    .refresh-btn:hover {
+      background: #3730a3;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .kpi-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .ic-brand {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .ic-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .ic-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .ic-green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .ic-red {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-3);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .kpi-val {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .kpi-unit {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-left: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .panel-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 3px;
+    }
+
+    .chip {
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid;
+      letter-spacing: 0.2px;
+    }
+
+    .chip-green {
+      color: var(--green);
+      border-color: #b6e3d3;
+      background: var(--green-soft);
+    }
+
+    .chip-amber {
+      color: var(--amber);
+      border-color: #f0d4a8;
+      background: var(--amber-soft);
+    }
+
+    .chip-red {
+      color: var(--red);
+      border-color: #f3c2cc;
+      background: var(--red-soft);
+    }
+
+    .chip-slate {
+      color: var(--ink-3);
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 440px;
+      overflow-y: auto;
+      margin: -4px;
+      padding: 4px;
+    }
+
+    .feed::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .feed::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 3px;
+    }
+
+    .feed-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: border-color 0.12s;
+    }
+
+    .feed-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .feed-prob {
+      width: 58px;
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .risk-high {
+      color: var(--red);
+    }
+
+    .risk-medium {
+      color: var(--amber);
+    }
+
+    .risk-low {
+      color: var(--green);
+    }
+
+    .feed-id {
+      flex: 1;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .tier-badge {
+      width: 64px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 0;
+      border-radius: 5px;
+      letter-spacing: 0.4px;
+    }
+
+    .tb-high {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .tb-medium {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .tb-low {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .feed-meta {
+      font-family: var(--mono);
+      color: var(--ink-3);
+      font-size: 11px;
+      min-width: 128px;
+      text-align: right;
+    }
+
+    .drift-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .drift-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drift-feat {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .drift-psi {
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .drift-bar {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--border);
+      margin-top: 11px;
+      overflow: hidden;
+    }
+
+    .drift-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .drift-stable {
+      text-align: center;
+      padding: 56px 0;
+    }
+
+    .drift-stable-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--green-soft);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+    }
+
+    .drift-stable-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .drift-stable-text {
+      font-size: 13px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .mtable {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .mtable th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--ink-3);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding: 0 12px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mtable td {
+      padding: 14px 12px;
+      font-size: 13px;
+      font-family: var(--mono);
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .mtable tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mtable tbody tr {
+      transition: background 0.12s;
+    }
+
+    .mtable tbody tr:hover {
+      background: var(--surface-alt);
+    }
+
+    .acc-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .acc-bar {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--border);
+      width: 70px;
+      overflow: hidden;
+    }
+
+    .acc-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 3px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 40px 0;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 1000px) {
+      .kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand-mark">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">ChurnGuard</div>
+          <div class="brand-sub">Churn Prediction Platform</div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <div class="conn" id="conn">
+        <div class="conn-dot"></div><span id="conn-text">connecting…</span>
+      </div>
+      <button class="refresh-btn" onclick="loadAll()">Refresh</button>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-icon ic-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7L9 18l-5-5" />
+          </svg></div>
+        <div class="kpi-label">Model version</div>
+        <div class="kpi-val" id="k-version">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon ic-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="M7 14l4-4 3 3 5-6" />
+          </svg></div>
+        <div class="kpi-label">Total predictions</div>
+        <div class="kpi-val" id="k-preds">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+            <path d="M12 9v4M12 17h.01" />
+          </svg></div>
+        <div class="kpi-label">High-risk flagged</div>
+        <div class="kpi-val" id="k-high">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg></div>
+        <div class="kpi-label">Avg latency</div>
+        <div class="kpi-val"><span id="k-latency">—</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon ic-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+          </svg></div>
+        <div class="kpi-label">Drift alerts</div>
+        <div class="kpi-val" id="k-drift">—</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Live predictions feed</div>
+            <div class="panel-sub">Real-time inference · /predictions/recent</div>
+          </div>
+          <div class="chip chip-green">● Live</div>
+        </div>
+        <div class="feed" id="feed">
+          <div class="empty">Loading predictions…</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Data drift monitor</div>
+            <div class="panel-sub">PSI alerts · /drift · threshold 0.20</div>
+          </div>
+          <div class="chip chip-slate" id="drift-chip">—</div>
+        </div>
+        <div id="drift">
+          <div class="empty">Loading drift status…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel full">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Model registry — training history</div>
+          <div class="panel-sub">MLflow experiment runs · /metrics</div>
+        </div>
+      </div>
+      <table class="mtable">
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>AUC-ROC</th>
+            <th>F1</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>Stage</th>
+            <th>Trained</th>
+          </tr>
+        </thead>
+        <tbody id="metrics">
+          <tr>
+            <td colspan="7" class="empty">Loading metrics…</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const API = "http://localhost:8000";
+    async function get(path) {
+      const r = await fetch(API + path);
+      if (!r.ok) throw new Error(path + " -> " + r.status);
+      return r.json();
+    }
+    function setConn(ok) {
+      const c = document.getElementById("conn");
+      const t = document.getElementById("conn-text");
+      if (ok) { c.className = "conn live"; t.textContent = "API connected"; }
+      else { c.className = "conn down"; t.textContent = "API offline"; }
+    }
+    async function loadStats() {
+      const s = await get("/stats");
+      document.getElementById("k-version").textContent = "v" + (s.model_version ?? "—");
+      document.getElementById("k-preds").textContent = s.total_predictions.toLocaleString();
+      document.getElementById("k-high").textContent = s.high_risk_predictions.toLocaleString();
+      document.getElementById("k-latency").innerHTML = s.avg_latency_ms + '<span class="kpi-unit">ms</span>';
+      document.getElementById("k-drift").textContent = s.active_drift_alerts;
+    }
+    async function loadFeed() {
+      const rows = await get("/predictions/recent?limit=20");
+      const el = document.getElementById("feed");
+      if (!rows.length) { el.innerHTML = '<div class="empty">No predictions yet. Hit the API to generate some.</div>'; return; }
+      el.innerHTML = rows.map(p => {
+        const pct = (p.churn_probability * 100).toFixed(1) + "%";
+        const t = new Date(p.predicted_at).toLocaleTimeString();
+        return `<div class="feed-item">
+        <div class="feed-prob risk-${p.risk_tier}">${pct}</div>
+        <div class="feed-id">${p.customer_id}</div>
+        <div class="tier-badge tb-${p.risk_tier}">${p.risk_tier}</div>
+        <div class="feed-meta">${p.latency_ms}ms · ${t}</div>
+      </div>`;
+      }).join("");
+    }
+    async function loadDrift() {
+      const rows = await get("/drift");
+      const el = document.getElementById("drift");
+      const chip = document.getElementById("drift-chip");
+      if (!rows.length) {
+        el.innerHTML = `<div class="drift-stable">
+        <div class="drift-stable-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="drift-stable-text">No drift detected — model is stable</div>
+      </div>`;
+        chip.textContent = "Stable"; chip.className = "chip chip-green";
+        return;
+      }
+      const crit = rows.some(r => r.status === "critical");
+      chip.textContent = crit ? "Critical" : "Watch";
+      chip.className = crit ? "chip chip-red" : "chip chip-amber";
+      el.innerHTML = rows.slice(0, 6).map(r => {
+        const isCrit = r.status === "critical";
+        const color = isCrit ? "var(--red)" : "var(--amber)";
+        const width = Math.min(100, (Number(r.psi_score) / 0.4) * 100);
+        return `<div class="drift-item">
+        <div class="drift-row">
+          <span class="drift-feat">${r.feature_name}</span>
+          <span class="drift-psi" style="color:${color}">${Number(r.psi_score).toFixed(3)}</span>
+        </div>
+        <div class="drift-bar"><div class="drift-fill" style="width:${width}%;background:${color}"></div></div>
+      </div>`;
+      }).join("");
+    }
+    async function loadMetrics() {
+      const rows = await get("/metrics");
+      const el = document.getElementById("metrics");
+      if (!rows.length) { el.innerHTML = '<tr><td colspan="7" class="empty">No training runs yet.</td></tr>'; return; }
+      el.innerHTML = rows.map(m => {
+        const auc = Number(m.auc_roc);
+        const t = m.trained_at ? new Date(m.trained_at).toLocaleString() : "—";
+        return `<tr>
+        <td style="font-weight:500">${m.model_version}</td>
+        <td><div class="acc-cell"><span style="color:var(--brand);font-weight:500">${auc.toFixed(4)}</span><div class="acc-bar"><div class="acc-fill" style="width:${auc * 100}%"></div></div></div></td>
+        <td>${Number(m.f1_score).toFixed(4)}</td>
+        <td>${Number(m.precision).toFixed(4)}</td>
+        <td>${Number(m.recall).toFixed(4)}</td>
+        <td><span class="chip chip-slate">${m.stage}</span></td>
+        <td style="color:var(--ink-3)">${t}</td>
+      </tr>`;
+      }).join("");
+    }
+    async function loadAll() {
+      try {
+        await get("/health");
+        setConn(true);
+        await Promise.all([loadStats(), loadFeed(), loadDrift(), loadMetrics()]);
+      } catch (e) {
+        setConn(false);
+        console.error(e);
+      }
+    }
+    loadAll();
+    setInterval(loadAll, 5000);
+  </script>
+</body>
+
+</html>

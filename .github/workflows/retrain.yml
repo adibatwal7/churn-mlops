@@ -1,0 +1,39 @@
+name: Scheduled Retrain
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+      MLFLOW_EXPERIMENT_NAME: churn_prediction_prod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Guard — require cloud config
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$MLFLOW_TRACKING_URI" ]; then
+            echo "::warning::Secrets not set — skipping retrain."
+            exit 0
+          fi
+      - name: Ingest fresh data
+        run: python data/simulate.py tick
+      - name: Build features
+        run: python features/build_features.py --window 30
+      - name: Train candidate
+        run: python training/train.py --n-estimators 250 --max-depth 5
+      - name: Evaluate and promote
+        run: python training/evaluate.py --min-auc 0.65 --min-improvement 0.005
+      - name: Drift report
+        run: python monitoring/drift_detector.py detect --current-days 7 || echo "::warning::Drift detected."

@@ -1,0 +1,175 @@
+[2026-05-29T21:16:29.519-0400] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-05-29T21:16:29.535-0400] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: churn_pipeline.train_model manual__2026-05-30T01:14:11.960396+00:00 [queued]>
+[2026-05-29T21:16:29.537-0400] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: churn_pipeline.train_model manual__2026-05-30T01:14:11.960396+00:00 [queued]>
+[2026-05-29T21:16:29.537-0400] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2026-05-29T21:16:29.541-0400] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): train_model> on 2026-05-30 01:14:11.960396+00:00
+[2026-05-29T21:16:29.547-0400] {logging_mixin.py:188} WARNING - /Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=55703) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-05-29T21:16:29.548-0400] {standard_task_runner.py:63} INFO - Started process 55704 to run task
+[2026-05-29T21:16:29.547-0400] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'churn_pipeline', 'train_model', 'manual__2026-05-30T01:14:11.960396+00:00', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/churn_pipeline.py', '--cfg-path', '/var/folders/rl/2fx99l0s59vdjy1w5xm9brp00000gn/T/tmp3uy0llor']
+[2026-05-29T21:16:29.548-0400] {standard_task_runner.py:91} INFO - Job 10: Subtask train_model
+[2026-05-29T21:16:29.568-0400] {task_command.py:426} INFO - Running <TaskInstance: churn_pipeline.train_model manual__2026-05-30T01:14:11.960396+00:00 [running]> on host adityas-laptop.local
+[2026-05-29T21:16:29.595-0400] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='churnguard' AIRFLOW_CTX_DAG_ID='churn_pipeline' AIRFLOW_CTX_TASK_ID='train_model' AIRFLOW_CTX_EXECUTION_DATE='2026-05-30T01:14:11.960396+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-30T01:14:11.960396+00:00'
+[2026-05-29T21:16:29.597-0400] {taskinstance.py:430} INFO - ::endgroup::
+[2026-05-29T21:16:29.612-0400] {subprocess.py:63} INFO - Tmp dir root location: /var/folders/rl/2fx99l0s59vdjy1w5xm9brp00000gn/T
+[2026-05-29T21:16:29.612-0400] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'cd "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops" && set -a && source .env && set +a && "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv/bin/python" training/train.py --n-estimators 250 --max-depth 5']
+[2026-05-29T21:16:29.619-0400] {subprocess.py:86} INFO - Output:
+[2026-05-29T21:16:32.322-0400] {subprocess.py:93} INFO - ╭──── Traceback (most recent call last) ────╮
+[2026-05-29T21:16:32.324-0400] {subprocess.py:93} INFO - │ /Users/adityabatwal/Desktop/Computer      │
+[2026-05-29T21:16:32.324-0400] {subprocess.py:93} INFO - │ Science/churns-mlops/churn-mlops/training │
+[2026-05-29T21:16:32.325-0400] {subprocess.py:93} INFO - │ /train.py:83 in train                     │
+[2026-05-29T21:16:32.325-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.325-0400] {subprocess.py:93} INFO - │    80 ):                                  │
+[2026-05-29T21:16:32.325-0400] {subprocess.py:93} INFO - │    81 │   """Train XGBoost, log to        │
+[2026-05-29T21:16:32.325-0400] {subprocess.py:93} INFO - │       MLflow, register to Staging."""     │
+[2026-05-29T21:16:32.325-0400] {subprocess.py:93} INFO - │    82 │                                   │
+[2026-05-29T21:16:32.326-0400] {subprocess.py:93} INFO - │       mlflow.set_tracking_uri(TRACKING_UR │
+[2026-05-29T21:16:32.326-0400] {subprocess.py:93} INFO - │       I)                                  │
+[2026-05-29T21:16:32.326-0400] {subprocess.py:93} INFO - │ ❱  83 │                                   │
+[2026-05-29T21:16:32.326-0400] {subprocess.py:93} INFO - │       mlflow.set_experiment(EXPERIMENT)   │
+[2026-05-29T21:16:32.327-0400] {subprocess.py:93} INFO - │    84 │                                   │
+[2026-05-29T21:16:32.327-0400] {subprocess.py:93} INFO - │    85 │   engine = get_engine()           │
+[2026-05-29T21:16:32.327-0400] {subprocess.py:93} INFO - │    86 │   df = load_features(engine)      │
+[2026-05-29T21:16:32.327-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.327-0400] {subprocess.py:93} INFO - │ /Users/adityabatwal/Desktop/Computer      │
+[2026-05-29T21:16:32.328-0400] {subprocess.py:93} INFO - │ Science/churns-mlops/churn-mlops/.venv/li │
+[2026-05-29T21:16:32.328-0400] {subprocess.py:93} INFO - │ b/python3.14/site-packages/mlflow/trackin │
+[2026-05-29T21:16:32.328-0400] {subprocess.py:93} INFO - │ g/fluent.py:207 in set_experiment         │
+[2026-05-29T21:16:32.328-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.328-0400] {subprocess.py:93} INFO - │    204 │                                  │
+[2026-05-29T21:16:32.328-0400] {subprocess.py:93} INFO - │    205 │   with _experiment_lock:         │
+[2026-05-29T21:16:32.329-0400] {subprocess.py:93} INFO - │    206 │   │   if experiment_id is None:  │
+[2026-05-29T21:16:32.329-0400] {subprocess.py:93} INFO - │ ❱  207 │   │   │   experiment =           │
+[2026-05-29T21:16:32.329-0400] {subprocess.py:93} INFO - │        client.get_experiment_by_name(expe │
+[2026-05-29T21:16:32.329-0400] {subprocess.py:93} INFO - │        riment_name)                       │
+[2026-05-29T21:16:32.329-0400] {subprocess.py:93} INFO - │    208 │   │   │   if not experiment:     │
+[2026-05-29T21:16:32.329-0400] {subprocess.py:93} INFO - │    209 │   │   │   │   _logger.info(      │
+[2026-05-29T21:16:32.329-0400] {subprocess.py:93} INFO - │    210 │   │   │   │   │   "Experiment    │
+[2026-05-29T21:16:32.330-0400] {subprocess.py:93} INFO - │        with name '%s' does not exist.     │
+[2026-05-29T21:16:32.330-0400] {subprocess.py:93} INFO - │        Creating a new experiment.",       │
+[2026-05-29T21:16:32.330-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.330-0400] {subprocess.py:93} INFO - │ /Users/adityabatwal/Desktop/Computer      │
+[2026-05-29T21:16:32.330-0400] {subprocess.py:93} INFO - │ Science/churns-mlops/churn-mlops/.venv/li │
+[2026-05-29T21:16:32.330-0400] {subprocess.py:93} INFO - │ b/python3.14/site-packages/mlflow/trackin │
+[2026-05-29T21:16:32.331-0400] {subprocess.py:93} INFO - │ g/_tracking_service/client.py:283 in      │
+[2026-05-29T21:16:32.331-0400] {subprocess.py:93} INFO - │ get_experiment_by_name                    │
+[2026-05-29T21:16:32.331-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.331-0400] {subprocess.py:93} INFO - │    280 │   │   Returns:                   │
+[2026-05-29T21:16:32.331-0400] {subprocess.py:93} INFO - │    281 │   │   │                          │
+[2026-05-29T21:16:32.331-0400] {subprocess.py:93} INFO - │        :py:class:`mlflow.entities.Experim │
+[2026-05-29T21:16:32.331-0400] {subprocess.py:93} INFO - │        ent`                               │
+[2026-05-29T21:16:32.332-0400] {subprocess.py:93} INFO - │    282 │   │   """                        │
+[2026-05-29T21:16:32.332-0400] {subprocess.py:93} INFO - │ ❱  283 │   │   return                     │
+[2026-05-29T21:16:32.332-0400] {subprocess.py:93} INFO - │        self.store.get_experiment_by_name( │
+[2026-05-29T21:16:32.332-0400] {subprocess.py:93} INFO - │        name)                              │
+[2026-05-29T21:16:32.332-0400] {subprocess.py:93} INFO - │    284 │                                  │
+[2026-05-29T21:16:32.332-0400] {subprocess.py:93} INFO - │    285 │                                  │
+[2026-05-29T21:16:32.333-0400] {subprocess.py:93} INFO - │        @record_usage_event(CreateExperime │
+[2026-05-29T21:16:32.333-0400] {subprocess.py:93} INFO - │        ntEvent)                           │
+[2026-05-29T21:16:32.333-0400] {subprocess.py:93} INFO - │    286 │   def create_experiment(self,    │
+[2026-05-29T21:16:32.333-0400] {subprocess.py:93} INFO - │        name, artifact_location=None,      │
+[2026-05-29T21:16:32.333-0400] {subprocess.py:93} INFO - │        tags=None):                        │
+[2026-05-29T21:16:32.333-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.333-0400] {subprocess.py:93} INFO - │ /Users/adityabatwal/Desktop/Computer      │
+[2026-05-29T21:16:32.334-0400] {subprocess.py:93} INFO - │ Science/churns-mlops/churn-mlops/.venv/li │
+[2026-05-29T21:16:32.334-0400] {subprocess.py:93} INFO - │ b/python3.14/site-packages/mlflow/store/t │
+[2026-05-29T21:16:32.334-0400] {subprocess.py:93} INFO - │ racking/rest_store.py:1120 in             │
+[2026-05-29T21:16:32.334-0400] {subprocess.py:93} INFO - │ get_experiment_by_name                    │
+[2026-05-29T21:16:32.334-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.334-0400] {subprocess.py:93} INFO - │   1117 │   def                            │
+[2026-05-29T21:16:32.335-0400] {subprocess.py:93} INFO - │        get_experiment_by_name(self,       │
+[2026-05-29T21:16:32.335-0400] {subprocess.py:93} INFO - │        experiment_name):                  │
+[2026-05-29T21:16:32.335-0400] {subprocess.py:93} INFO - │   1118 │   │   try:                       │
+[2026-05-29T21:16:32.335-0400] {subprocess.py:93} INFO - │   1119 │   │   │   req_body =             │
+[2026-05-29T21:16:32.335-0400] {subprocess.py:93} INFO - │        message_to_json(GetExperimentByNam │
+[2026-05-29T21:16:32.335-0400] {subprocess.py:93} INFO - │        e(experiment_name=experiment_name) │
+[2026-05-29T21:16:32.336-0400] {subprocess.py:93} INFO - │        )                                  │
+[2026-05-29T21:16:32.336-0400] {subprocess.py:93} INFO - │ ❱ 1120 │   │   │   response_proto =       │
+[2026-05-29T21:16:32.336-0400] {subprocess.py:93} INFO - │        self._call_endpoint(GetExperimentB │
+[2026-05-29T21:16:32.336-0400] {subprocess.py:93} INFO - │        yName, req_body)                   │
+[2026-05-29T21:16:32.336-0400] {subprocess.py:93} INFO - │   1121 │   │   │   return                 │
+[2026-05-29T21:16:32.336-0400] {subprocess.py:93} INFO - │        Experiment.from_proto(response_pro │
+[2026-05-29T21:16:32.337-0400] {subprocess.py:93} INFO - │        to.experiment)                     │
+[2026-05-29T21:16:32.337-0400] {subprocess.py:93} INFO - │   1122 │   │   except MlflowException as  │
+[2026-05-29T21:16:32.337-0400] {subprocess.py:93} INFO - │        e:                                 │
+[2026-05-29T21:16:32.337-0400] {subprocess.py:93} INFO - │   1123 │   │   │   if e.error_code ==     │
+[2026-05-29T21:16:32.337-0400] {subprocess.py:93} INFO - │        databricks_pb2.ErrorCode.Name(     │
+[2026-05-29T21:16:32.337-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.337-0400] {subprocess.py:93} INFO - │ /Users/adityabatwal/Desktop/Computer      │
+[2026-05-29T21:16:32.338-0400] {subprocess.py:93} INFO - │ Science/churns-mlops/churn-mlops/.venv/li │
+[2026-05-29T21:16:32.338-0400] {subprocess.py:93} INFO - │ b/python3.14/site-packages/mlflow/store/t │
+[2026-05-29T21:16:32.338-0400] {subprocess.py:93} INFO - │ racking/rest_store.py:243 in              │
+[2026-05-29T21:16:32.338-0400] {subprocess.py:93} INFO - │ _call_endpoint                            │
+[2026-05-29T21:16:32.338-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.338-0400] {subprocess.py:93} INFO - │    240 │   │   else:                      │
+[2026-05-29T21:16:32.339-0400] {subprocess.py:93} INFO - │    241 │   │   │   endpoint, method =     │
+[2026-05-29T21:16:32.339-0400] {subprocess.py:93} INFO - │        method_to_info[api]                │
+[2026-05-29T21:16:32.339-0400] {subprocess.py:93} INFO - │    242 │   │   response_proto =           │
+[2026-05-29T21:16:32.339-0400] {subprocess.py:93} INFO - │        response_proto or api.Response()   │
+[2026-05-29T21:16:32.339-0400] {subprocess.py:93} INFO - │ ❱  243 │   │   return call_endpoint(      │
+[2026-05-29T21:16:32.339-0400] {subprocess.py:93} INFO - │    244 │   │   │   self.get_host_creds(), │
+[2026-05-29T21:16:32.340-0400] {subprocess.py:93} INFO - │    245 │   │   │   endpoint,              │
+[2026-05-29T21:16:32.340-0400] {subprocess.py:93} INFO - │    246 │   │   │   method,                │
+[2026-05-29T21:16:32.340-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.340-0400] {subprocess.py:93} INFO - │ /Users/adityabatwal/Desktop/Computer      │
+[2026-05-29T21:16:32.340-0400] {subprocess.py:93} INFO - │ Science/churns-mlops/churn-mlops/.venv/li │
+[2026-05-29T21:16:32.340-0400] {subprocess.py:93} INFO - │ b/python3.14/site-packages/mlflow/utils/r │
+[2026-05-29T21:16:32.340-0400] {subprocess.py:93} INFO - │ est_utils.py:658 in call_endpoint         │
+[2026-05-29T21:16:32.341-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.341-0400] {subprocess.py:93} INFO - │   655 │   │   call_kwargs["json"] =       │
+[2026-05-29T21:16:32.341-0400] {subprocess.py:93} INFO - │       json_body                           │
+[2026-05-29T21:16:32.341-0400] {subprocess.py:93} INFO - │   656 │   │   response =                  │
+[2026-05-29T21:16:32.341-0400] {subprocess.py:93} INFO - │       http_request(**call_kwargs)         │
+[2026-05-29T21:16:32.341-0400] {subprocess.py:93} INFO - │   657 │                                   │
+[2026-05-29T21:16:32.341-0400] {subprocess.py:93} INFO - │ ❱ 658 │   response =                      │
+[2026-05-29T21:16:32.342-0400] {subprocess.py:93} INFO - │       verify_rest_response(               │
+[2026-05-29T21:16:32.342-0400] {subprocess.py:93} INFO - │   659 │   │   response,                   │
+[2026-05-29T21:16:32.342-0400] {subprocess.py:93} INFO - │   660 │   │   endpoint,                   │
+[2026-05-29T21:16:32.342-0400] {subprocess.py:93} INFO - │   661 │   │                               │
+[2026-05-29T21:16:32.342-0400] {subprocess.py:93} INFO - │       expected_status=expected_status,    │
+[2026-05-29T21:16:32.342-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.342-0400] {subprocess.py:93} INFO - │ /Users/adityabatwal/Desktop/Computer      │
+[2026-05-29T21:16:32.343-0400] {subprocess.py:93} INFO - │ Science/churns-mlops/churn-mlops/.venv/li │
+[2026-05-29T21:16:32.343-0400] {subprocess.py:93} INFO - │ b/python3.14/site-packages/mlflow/utils/r │
+[2026-05-29T21:16:32.343-0400] {subprocess.py:93} INFO - │ est_utils.py:374 in verify_rest_response  │
+[2026-05-29T21:16:32.343-0400] {subprocess.py:93} INFO - │                                           │
+[2026-05-29T21:16:32.343-0400] {subprocess.py:93} INFO - │   371 │   │   │   )                       │
+[2026-05-29T21:16:32.343-0400] {subprocess.py:93} INFO - │   372 │   │   │   error_code =            │
+[2026-05-29T21:16:32.344-0400] {subprocess.py:93} INFO - │       get_error_code(response.status_code │
+[2026-05-29T21:16:32.344-0400] {subprocess.py:93} INFO - │       )                                   │
+[2026-05-29T21:16:32.344-0400] {subprocess.py:93} INFO - │   373 │   │   │   error_code_name =       │
+[2026-05-29T21:16:32.344-0400] {subprocess.py:93} INFO - │       ErrorCode.Name(error_code)          │
+[2026-05-29T21:16:32.344-0400] {subprocess.py:93} INFO - │ ❱ 374 │   │   │   raise MlflowException(  │
+[2026-05-29T21:16:32.344-0400] {subprocess.py:93} INFO - │   375 │   │   │   │   f"{base_msg}.       │
+[2026-05-29T21:16:32.345-0400] {subprocess.py:93} INFO - │       Response body: '{response.text}'",  │
+[2026-05-29T21:16:32.345-0400] {subprocess.py:93} INFO - │   376 │   │   │   │                       │
+[2026-05-29T21:16:32.345-0400] {subprocess.py:93} INFO - │       error_code=error_code,              │
+[2026-05-29T21:16:32.345-0400] {subprocess.py:93} INFO - │   377 │   │   │   │                       │
+[2026-05-29T21:16:32.345-0400] {subprocess.py:93} INFO - │       sqlstate=SqlState.from_cp_error_cod │
+[2026-05-29T21:16:32.345-0400] {subprocess.py:93} INFO - │       e(error_code_name),                 │
+[2026-05-29T21:16:32.345-0400] {subprocess.py:93} INFO - ╰───────────────────────────────────────────╯
+[2026-05-29T21:16:32.346-0400] {subprocess.py:93} INFO - MlflowException: API request to endpoint
+[2026-05-29T21:16:32.346-0400] {subprocess.py:93} INFO - /api/2.0/mlflow/experiments/get-by-name
+[2026-05-29T21:16:32.346-0400] {subprocess.py:93} INFO - failed with error code 403 != 200. Response
+[2026-05-29T21:16:32.346-0400] {subprocess.py:93} INFO - body: 'Invalid Host header - possible DNS
+[2026-05-29T21:16:32.346-0400] {subprocess.py:93} INFO - rebinding attack detected'
+[2026-05-29T21:16:32.598-0400] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-05-29T21:16:32.599-0400] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-05-29T21:16:32.604-0400] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 460, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-05-29T21:16:32.606-0400] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=churn_pipeline, task_id=train_model, run_id=manual__2026-05-30T01:14:11.960396+00:00, execution_date=20260530T011411, start_date=20260530T011629, end_date=20260530T011632
+[2026-05-29T21:16:32.612-0400] {standard_task_runner.py:110} ERROR - Failed to execute job 10 for task train_model (Bash command failed. The command returned a non-zero exit code 1.; 55704)
+[2026-05-29T21:16:32.628-0400] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-05-29T21:16:32.637-0400] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-29T21:16:32.638-0400] {local_task_job_runner.py:222} INFO - ::endgroup::

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: churn
+          POSTGRES_PASSWORD: churnpass
+          POSTGRES_DB: churndb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U churn -d churndb"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://churn:churnpass@localhost:5432/churndb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff
+      - name: Lint
+        run: ruff check . --select E9,F63,F7,F82
+      - name: Apply schema
+        run: psql "$DATABASE_URL" -f data/schema.sql
+      - name: Smoke test pipeline
+        run: |
+          python data/simulate.py seed --customers 500 --days 30
+          python features/build_features.py --window 30
+      - name: Verify features populated
+        run: |
+          COUNT=$(psql "$DATABASE_URL" -t -A -c "SELECT COUNT(*) FROM features;")
+          echo "Feature rows: $COUNT"
+          test "$COUNT" -gt 0

@@ -1,0 +1,17 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: serving/Dockerfile
+    container_name: churnguard_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://churn:churnpass@postgres:5432/churndb
+      MLFLOW_TRACKING_URI: http://host.docker.internal:5001
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy

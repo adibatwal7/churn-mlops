@@ -1,0 +1,24 @@
+[2026-05-29T22:03:18.595-0400] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-05-29T22:03:18.614-0400] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: churn_pipeline.evaluate_and_promote manual__2026-05-30T01:14:11.960396+00:00 [queued]>
+[2026-05-29T22:03:18.616-0400] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: churn_pipeline.evaluate_and_promote manual__2026-05-30T01:14:11.960396+00:00 [queued]>
+[2026-05-29T22:03:18.616-0400] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-05-29T22:03:18.621-0400] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): evaluate_and_promote> on 2026-05-30 01:14:11.960396+00:00
+[2026-05-29T22:03:18.630-0400] {logging_mixin.py:188} WARNING - /Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=59887) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-05-29T22:03:18.629-0400] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'churn_pipeline', 'evaluate_and_promote', 'manual__2026-05-30T01:14:11.960396+00:00', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/churn_pipeline.py', '--cfg-path', '/var/folders/rl/2fx99l0s59vdjy1w5xm9brp00000gn/T/tmpnhkz0poe']
+[2026-05-29T22:03:18.630-0400] {standard_task_runner.py:63} INFO - Started process 59888 to run task
+[2026-05-29T22:03:18.630-0400] {standard_task_runner.py:91} INFO - Job 13: Subtask evaluate_and_promote
+[2026-05-29T22:03:18.647-0400] {task_command.py:426} INFO - Running <TaskInstance: churn_pipeline.evaluate_and_promote manual__2026-05-30T01:14:11.960396+00:00 [running]> on host adityas-laptop.local
+[2026-05-29T22:03:18.668-0400] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='churnguard' AIRFLOW_CTX_DAG_ID='churn_pipeline' AIRFLOW_CTX_TASK_ID='evaluate_and_promote' AIRFLOW_CTX_EXECUTION_DATE='2026-05-30T01:14:11.960396+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-30T01:14:11.960396+00:00'
+[2026-05-29T22:03:18.668-0400] {taskinstance.py:430} INFO - ::endgroup::
+[2026-05-29T22:03:18.679-0400] {subprocess.py:63} INFO - Tmp dir root location: /var/folders/rl/2fx99l0s59vdjy1w5xm9brp00000gn/T
+[2026-05-29T22:03:18.680-0400] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'cd "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops" && set -a && source .env && set +a && "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv/bin/python" training/evaluate.py --min-auc 0.65']
+[2026-05-29T22:03:18.683-0400] {subprocess.py:86} INFO - Output:
+[2026-05-29T22:03:19.945-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:19.945 | INFO     | __main__:evaluate:66 - Staging candidate v4 AUC = 0.8214
+[2026-05-29T22:03:19.975-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:19.975 | INFO     | __main__:evaluate:77 - Current production v3 AUC = 0.8207
+[2026-05-29T22:03:19.987-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:19.975 | WARNING  | __main__:evaluate:79 - Candidate 0.8214 doesn't beat production 0.8207 by 0.005. NOT promoting.
+[2026-05-29T22:03:20.171-0400] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-05-29T22:03:20.172-0400] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-05-29T22:03:20.186-0400] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=churn_pipeline, task_id=evaluate_and_promote, run_id=manual__2026-05-30T01:14:11.960396+00:00, execution_date=20260530T011411, start_date=20260530T020318, end_date=20260530T020320
+[2026-05-29T22:03:20.223-0400] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-05-29T22:03:20.232-0400] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-29T22:03:20.233-0400] {local_task_job_runner.py:222} INFO - ::endgroup::

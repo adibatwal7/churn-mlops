@@ -1,0 +1,37 @@
+[2026-05-29T21:01:01.675-0400] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-05-29T21:01:01.685-0400] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: churn_pipeline.ingest_data scheduled__2026-05-29T00:00:00+00:00 [queued]>
+[2026-05-29T21:01:01.687-0400] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: churn_pipeline.ingest_data scheduled__2026-05-29T00:00:00+00:00 [queued]>
+[2026-05-29T21:01:01.687-0400] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-05-29T21:01:01.691-0400] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): ingest_data> on 2026-05-29 00:00:00+00:00
+[2026-05-29T21:01:01.696-0400] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'churn_pipeline', 'ingest_data', 'scheduled__2026-05-29T00:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/churn_pipeline.py', '--cfg-path', '/var/folders/rl/2fx99l0s59vdjy1w5xm9brp00000gn/T/tmp0g7wer1c']
+[2026-05-29T21:01:01.700-0400] {standard_task_runner.py:91} INFO - Job 3: Subtask ingest_data
+[2026-05-29T21:01:01.700-0400] {logging_mixin.py:188} WARNING - /Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=54492) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-05-29T21:01:01.701-0400] {standard_task_runner.py:63} INFO - Started process 54495 to run task
+[2026-05-29T21:01:01.715-0400] {task_command.py:426} INFO - Running <TaskInstance: churn_pipeline.ingest_data scheduled__2026-05-29T00:00:00+00:00 [running]> on host adityas-laptop.local
+[2026-05-29T21:01:01.734-0400] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='churnguard' AIRFLOW_CTX_DAG_ID='churn_pipeline' AIRFLOW_CTX_TASK_ID='ingest_data' AIRFLOW_CTX_EXECUTION_DATE='2026-05-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-29T00:00:00+00:00'
+[2026-05-29T21:01:01.734-0400] {taskinstance.py:430} INFO - ::endgroup::
+[2026-05-29T21:01:01.744-0400] {subprocess.py:63} INFO - Tmp dir root location: /var/folders/rl/2fx99l0s59vdjy1w5xm9brp00000gn/T
+[2026-05-29T21:01:01.744-0400] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'cd /Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops && set -a && source .env && set +a && /Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv/bin/python data/simulate.py tick']
+[2026-05-29T21:01:01.748-0400] {subprocess.py:86} INFO - Output:
+[2026-05-29T21:01:01.757-0400] {subprocess.py:93} INFO - /bin/bash: line 0: cd: /Users/adityabatwal/Desktop/Computer: No such file or directory
+[2026-05-29T21:01:01.757-0400] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-05-29T21:01:01.758-0400] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-05-29T21:01:01.760-0400] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 460, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-05-29T21:01:01.762-0400] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=churn_pipeline, task_id=ingest_data, run_id=scheduled__2026-05-29T00:00:00+00:00, execution_date=20260529T000000, start_date=20260530T010101, end_date=20260530T010101
+[2026-05-29T21:01:01.765-0400] {standard_task_runner.py:110} ERROR - Failed to execute job 3 for task ingest_data (Bash command failed. The command returned a non-zero exit code 1.; 54495)
+[2026-05-29T21:01:01.809-0400] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-05-29T21:01:01.815-0400] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-29T21:01:01.815-0400] {local_task_job_runner.py:222} INFO - ::endgroup::

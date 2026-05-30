@@ -1,0 +1,51 @@
+[2026-05-29T21:58:59.938-0400] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-05-29T21:58:59.950-0400] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: churn_pipeline.train_model manual__2026-05-30T01:14:11.960396+00:00 [queued]>
+[2026-05-29T21:58:59.952-0400] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: churn_pipeline.train_model manual__2026-05-30T01:14:11.960396+00:00 [queued]>
+[2026-05-29T21:58:59.953-0400] {taskinstance.py:2306} INFO - Starting attempt 4 of 4
+[2026-05-29T21:58:59.957-0400] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): train_model> on 2026-05-30 01:14:11.960396+00:00
+[2026-05-29T21:58:59.964-0400] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'churn_pipeline', 'train_model', 'manual__2026-05-30T01:14:11.960396+00:00', '--job-id', '12', '--raw', '--subdir', 'DAGS_FOLDER/churn_pipeline.py', '--cfg-path', '/var/folders/rl/2fx99l0s59vdjy1w5xm9brp00000gn/T/tmpfmsbnq7f']
+[2026-05-29T21:58:59.968-0400] {standard_task_runner.py:91} INFO - Job 12: Subtask train_model
+[2026-05-29T21:58:59.968-0400] {logging_mixin.py:188} WARNING - /Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv-airflow/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=59209) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-05-29T21:58:59.969-0400] {standard_task_runner.py:63} INFO - Started process 59288 to run task
+[2026-05-29T21:58:59.984-0400] {task_command.py:426} INFO - Running <TaskInstance: churn_pipeline.train_model manual__2026-05-30T01:14:11.960396+00:00 [running]> on host adityas-laptop.local
+[2026-05-29T21:59:00.003-0400] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='churnguard' AIRFLOW_CTX_DAG_ID='churn_pipeline' AIRFLOW_CTX_TASK_ID='train_model' AIRFLOW_CTX_EXECUTION_DATE='2026-05-30T01:14:11.960396+00:00' AIRFLOW_CTX_TRY_NUMBER='4' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-30T01:14:11.960396+00:00'
+[2026-05-29T21:59:00.003-0400] {taskinstance.py:430} INFO - ::endgroup::
+[2026-05-29T21:59:00.011-0400] {subprocess.py:63} INFO - Tmp dir root location: /var/folders/rl/2fx99l0s59vdjy1w5xm9brp00000gn/T
+[2026-05-29T21:59:00.011-0400] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'cd "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops" && set -a && source .env && set +a && "/Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv/bin/python" training/train.py --n-estimators 250 --max-depth 5']
+[2026-05-29T21:59:00.015-0400] {subprocess.py:86} INFO - Output:
+[2026-05-29T22:03:10.199-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:10.172 | INFO     | __main__:load_features:70 - Loaded 10,000 feature rows
+[2026-05-29T22:03:10.265-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:10.195 | INFO     | __main__:train:99 - Class balance — neg:2542 pos:5458 → scale_pos_weight=0.47
+[2026-05-29T22:03:10.514-0400] {subprocess.py:93} INFO - /Users/adityabatwal/Desktop/Computer Science/churns-mlops/churn-mlops/.venv/lib/python3.14/site-packages/xgboost/training.py:200: UserWarning: [22:03:10] WARNING: /Users/runner/work/xgboost/xgboost/src/learner.cc:782:
+[2026-05-29T22:03:10.519-0400] {subprocess.py:93} INFO - Parameters: { "use_label_encoder" } are not used.
+[2026-05-29T22:03:10.519-0400] {subprocess.py:93} INFO - 
+[2026-05-29T22:03:10.526-0400] {subprocess.py:93} INFO -   bst.update(dtrain, iteration=i, fobj=obj)
+[2026-05-29T22:03:10.864-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:10.863 | INFO     | __main__:train:131 - Test metrics:
+[2026-05-29T22:03:10.865-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:10.864 | INFO     | __main__:train:133 -   auc_roc     : 0.8214
+[2026-05-29T22:03:10.866-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:10.864 | INFO     | __main__:train:133 -   f1          : 0.8246
+[2026-05-29T22:03:10.866-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:10.864 | INFO     | __main__:train:133 -   precision   : 0.8569
+[2026-05-29T22:03:10.867-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:10.864 | INFO     | __main__:train:133 -   recall      : 0.7947
+[2026-05-29T22:03:10.867-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:10.867 | INFO     | __main__:train:134 -
+[2026-05-29T22:03:10.868-0400] {subprocess.py:93} INFO -               precision    recall  f1-score   support
+[2026-05-29T22:03:10.869-0400] {subprocess.py:93} INFO - 
+[2026-05-29T22:03:10.869-0400] {subprocess.py:93} INFO -     retained       0.62      0.72      0.66       636
+[2026-05-29T22:03:10.870-0400] {subprocess.py:93} INFO -      churned       0.86      0.79      0.82      1364
+[2026-05-29T22:03:10.871-0400] {subprocess.py:93} INFO - 
+[2026-05-29T22:03:10.871-0400] {subprocess.py:93} INFO -     accuracy                           0.77      2000
+[2026-05-29T22:03:10.871-0400] {subprocess.py:93} INFO -    macro avg       0.74      0.76      0.74      2000
+[2026-05-29T22:03:10.872-0400] {subprocess.py:93} INFO - weighted avg       0.78      0.77      0.77      2000
+[2026-05-29T22:03:10.872-0400] {subprocess.py:93} INFO - 
+[2026-05-29T22:03:10.909-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:10.909 | INFO     | __main__:train:144 - Top 3 features: ['contract_month_to_month', 'contract_one_year', 'has_support_plan']
+[2026-05-29T22:03:10.912-0400] {subprocess.py:93} INFO - 2026/05/29 22:03:10 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+[2026-05-29T22:03:14.436-0400] {subprocess.py:93} INFO - Registered model 'churn_xgb' already exists. Creating a new version of this model...
+[2026-05-29T22:03:14.476-0400] {subprocess.py:93} INFO - 2026/05/29 22:03:14 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: churn_xgb, version 4
+[2026-05-29T22:03:14.476-0400] {subprocess.py:93} INFO - Created version '4' of model 'churn_xgb'.
+[2026-05-29T22:03:14.514-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:14.514 | INFO     | __main__:train:166 - Tagged model version 4 with alias 'staging'
+[2026-05-29T22:03:14.533-0400] {subprocess.py:93} INFO - 2026-05-29 22:03:14.533 | SUCCESS  | __main__:train:171 - Run 4870c9503d5741d8b28ec32c9110b0a1 logged. AUC=0.8214
+[2026-05-29T22:03:14.544-0400] {subprocess.py:93} INFO - 🏃 View run silent-carp-324 at: http://localhost:5001/#/experiments/1/runs/4870c9503d5741d8b28ec32c9110b0a1
+[2026-05-29T22:03:14.544-0400] {subprocess.py:93} INFO - 🧪 View experiment at: http://localhost:5001/#/experiments/1
+[2026-05-29T22:03:14.955-0400] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-05-29T22:03:14.966-0400] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-05-29T22:03:15.048-0400] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=churn_pipeline, task_id=train_model, run_id=manual__2026-05-30T01:14:11.960396+00:00, execution_date=20260530T011411, start_date=20260530T015859, end_date=20260530T020315
+[2026-05-29T22:03:15.096-0400] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-05-29T22:03:15.176-0400] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-29T22:03:15.177-0400] {local_task_job_runner.py:222} INFO - ::endgroup::
